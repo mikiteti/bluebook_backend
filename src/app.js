@@ -155,6 +155,18 @@ app.post("/user/login", async (req, res) => {
     res.send("Logged in");
 });
 
+app.post('/user/logout', (req, res) => {
+    req.session.destroy(err => {
+        if (err) {
+            console.log(err);
+            return res.status(500).json({ error: 'Failed to log out' });
+        }
+
+        res.clearCookie('connect.sid');
+        res.json({ success: true });
+    });
+});
+
 app.get("/user/get", async (req, res) => {
     if (!req.session.userId) return res.status(401).send("Not logged in");
 
