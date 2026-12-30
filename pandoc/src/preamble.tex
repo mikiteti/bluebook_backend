@@ -3,13 +3,21 @@
 %----------------------------------------------------------------------------------------
 
 \usepackage{amsmath,amsfonts,stmaryrd,amssymb} % Math packages
+\usepackage{hyperref,cleveref} % Referencing packages 
+% Number figures and tables by section
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
 \usepackage{physics}
 \usepackage{siunitx}
 \sisetup{
   detect-all,
   per-mode=symbol,
   separate-uncertainty = true,
-  exponent-product = \cdot
+  exponent-product = \cdot,
+  group-separator = {\thinspace},
+  group-minimum-digits = 5,
+  group-digits = integer
 }
 
 \usepackage{enumerate} % Custom item numbers for enumerations
