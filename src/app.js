@@ -630,10 +630,10 @@ app.get("/proxy-image", async (req, res) => {
 // Pandoc endpoint
 app.post("/compile", async (req, res) => {
     try {
-        let { id, markdown } = req.body
+        let { id, markdown, preamble } = req.body
         const response = await fetch("http://pandoc:3000/compile", {
             method: "POST",
-            body: JSON.stringify({ id, markdown })
+            body: JSON.stringify({ id, markdown, preamble })
         });
 
         if (!response.ok) {
